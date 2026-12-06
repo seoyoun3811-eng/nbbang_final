@@ -1,3 +1,20 @@
+// ─────────────────────────────────────────────
+// lib/screens/menu_pick_screen.dart : 저장된 메뉴판에서 먹은 메뉴를 고르는 화면
+//
+// 화면 클래스: MenuPickScreen / 실제 코드가 있는 State 클래스: _MenuPickScreenState
+//
+// [사용자가 하는 일]
+//   - 메뉴마다 수량을 +/- 하고, 옵션(곱빼기 등)을 고른다
+//   - 검색창으로 메뉴를 걸러 본다                     → _filter
+//   - '추가하기'를 누른다                             → _finish()
+//
+// [_finish()]
+//   고른 메뉴를 ReceiptDraft(제목 '메뉴판')로 만들어 Navigator.pop으로 돌려준다.
+//   가격은 AI가 아니라 저장된 메뉴판 가격을 그대로 쓴다.
+//
+// [_Pick 클래스] 메뉴 한 줄 (수량, 고른 옵션)
+// ─────────────────────────────────────────────
+
 import 'package:flutter/material.dart';
 
 import '../models/receipt_draft.dart';

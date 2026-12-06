@@ -1,3 +1,31 @@
+// ─────────────────────────────────────────────
+// lib/screens/result_screen.dart : 정산 결과 화면 (1인당 금액 + 보내기)
+//
+// 화면 클래스: ResultScreen / 실제 코드가 있는 State 클래스: _ResultScreenState
+//
+// [사용자가 하는 일]
+//   - 결제한 사람을 고른다 (드롭다운)                → _payer 변경 후 setState
+//   - 계좌·카카오페이 송금 링크를 입력한다            → _accountController, _kakaoController
+//   - 사람마다 '보내기'를 누른다                     → _sendTo(name, amount)
+//   - '전체 보내기'를 누른다                         → _sendAll()
+//   - 사람을 눌러 먹은 품목 상세를 본다               → _showDetail(name)
+//   - '처음으로'를 누른다 → Navigator.popUntil((r) => r.isFirst)로 PeopleScreen까지 돌아감
+//
+// [금액 계산]
+//   _result (getter) : Settlement.split()을 불러 사람별 금액을 계산한다 (1원 단위 올림).
+//
+// [보내기]
+//   _messageFor(name, amount) : "[N빵 정산] 상호명 / OO님 금액 / 계좌 / 카카오페이 링크" 메시지 만들기
+//     계좌와 링크는 결제자가 나일 때(_iPaid)만 넣는다.
+//   _sendTo() : Share.share()로 공유 시트를 열어 카톡·문자 중 고르게 한다.
+//     보내기에 성공하면 _sentTo에 추가해 초록 체크로 표시.
+//   _sendAll() : 결제자를 뺀 사람에게 한 명씩 차례로 보내기 창을 띄운다.
+//
+// [중요한 변수]
+//   _payer (String)       : 결제한 사람 (기본값은 나)
+//   _sentTo (Set<String>) : 보내기를 마친 사람들
+// ─────────────────────────────────────────────
+
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 

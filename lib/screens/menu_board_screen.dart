@@ -1,3 +1,25 @@
+// ─────────────────────────────────────────────
+// lib/screens/menu_board_screen.dart : 메뉴판 목록 화면 + 메뉴판 수정 화면
+//   ※ 이 파일 안에 화면이 2개 있다.
+//
+// [화면 1] MenuBoardScreen / State 클래스: _MenuBoardScreenState
+//   저장된 메뉴판 목록을 보여주고, 새 메뉴판을 찍는다.
+//   - '새 메뉴판 찍기'      → _newBoard()
+//       _pickPhotos()로 사진 여러 장 → MenuBook.readBoard()로 Gemini가 메뉴·가격 읽기
+//       → MenuEditScreen에서 확인·저장 → 바로 MenuPickScreen으로 메뉴 고르기
+//   - 저장된 메뉴판 누르기  → _pick()   (MenuPickScreen으로 메뉴 고르기)
+//   - 수정 / 삭제           → _edit(), _delete()
+//   _menus (List<SavedMenu>) : 저장된 메뉴판 목록
+//   _reading (bool)          : 메뉴판 읽는 중이면 true → 로딩 표시
+//
+// [화면 2] MenuEditScreen / State 클래스: _MenuEditScreenState
+//   AI가 읽은 메뉴판을 사람이 확인하고 고치는 화면.
+//   - '저장' → _save() : 상호명을 확인하고 MenuBook.upsert()로 폰에 저장
+//     (같은 이름이 이미 있으면 덮어쓸지 묻는다)
+//
+// [돌아가는 곳] 메뉴를 다 고르면 ReceiptDraft를 Navigator.pop으로 InputMethodScreen에 돌려준다.
+// ─────────────────────────────────────────────
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';

@@ -1,3 +1,32 @@
+// ─────────────────────────────────────────────
+// lib/screens/items_screen.dart : 간이 영수증 화면 (품목 확인 + 먹은 사람 지정)
+//
+// 화면 클래스: ItemsScreen / 실제 코드가 있는 State 클래스: _ItemsScreenState
+//
+// [사용자가 하는 일]
+//   - 품목 이름·단가·수량을 고치거나 추가·삭제한다     → _addItem(), _removeItem()
+//   - 품목마다 사람 버튼을 눌러 먹은 사람을 고른다     → _openPersonPicker(SettleItem)
+//     ('모두'를 고르면 개별 선택이 풀리고, 개별 선택을 하면 '모두'가 풀림)
+//   - 사람 선택 창에서 새 참여자를 추가한다           → _askNewPerson()
+//   - 결제금액을 입력한다                            → _payController
+//   - '정산하기'를 누른다                            → _done()
+//
+// [_done() 순서]
+//   1. 이름·가격이 빈 품목은 뺀다
+//   2. 사람이 지정 안 된 품목이 있으면 확인 창 → 계속하면 '모두'로 바꿈
+//   3. 결제금액과 상품 합계가 다르면 '결제금액으로 / 상품 합계로 / 돌아가기' 선택
+//   4. ResultScreen으로 이동
+//
+// [임시 저장]
+//   _saveDraft() : 화면이 닫힐 때(dispose) 지금 내용을 DraftStore.current에 저장.
+//     그래서 뒤로 갔다가 다시 들어와도 '이어서 하기'로 이어서 할 수 있다.
+//
+// [중요한 변수]
+//   _rows (List<_Row>) : 품목 줄 목록 (각 줄에 SettleItem과 입력칸이 들어 있음)
+//
+// [다음 화면] _done() → ResultScreen
+// ─────────────────────────────────────────────
+
 import 'dart:io';
 
 import 'package:flutter/material.dart';

@@ -1,3 +1,34 @@
+// ─────────────────────────────────────────────
+// lib/screens/menu_search_screen.dart : 먹은 메뉴를 말이나 글로 검색하는 화면
+//
+// 화면 클래스: MenuSearchScreen / 실제 코드가 있는 State 클래스: _MenuSearchScreenState
+//
+// [사용자가 하는 일]
+//   - "스타벅스 아이스 아메리카노 2개"처럼 입력하고 검색   → _search()
+//   - 마이크 버튼으로 말해서 입력 (끝나면 자동 검색)       → _toggleListen()
+//   - 결과에서 사이즈(Tall 등)·온도(HOT/ICE)를 고른다
+//   - '추가하기'를 누른다                                → _finish()
+//
+// [_search() 순서]
+//   1. MenuBook.find() : 문장에 저장된 가게 이름이 있으면 그 메뉴판 가격으로 찾기
+//   2. 없으면 MenuSearch.search() : Gemini에게 물어봄 (AI 예상 가격)
+//   3. 가게 이름이 없으면 _askStore()로 물어보고 다시 검색
+//
+// [_finish()]
+//   고른 메뉴를 ReceiptDraft로 만들어 Navigator.pop으로 InputMethodScreen에 돌려준다.
+//   사이즈·온도를 안 고른 메뉴가 있으면 알려 주고, 첫 선택지로 채운다(fillDefaults()).
+//
+// [_Found 클래스] 검색 결과 한 줄
+//   displayName : "ICE 카페 아메리카노 (Grande)" 같은 이름
+//   price       : 사이즈 가격 + ICE 추가요금
+//
+// [중요한 변수]
+//   _found (List<_Found>) : 검색 결과 목록
+//   _fromSaved (bool)     : 저장된 메뉴판 가격으로 찾았는지
+//
+// [돌아가는 곳] _finish() → Navigator.pop(context, ReceiptDraft)
+// ─────────────────────────────────────────────
+
 import 'package:flutter/material.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 

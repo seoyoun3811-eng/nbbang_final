@@ -1,3 +1,30 @@
+// ─────────────────────────────────────────────
+// lib/screens/input_method_screen.dart : "어떻게 정산할까요?" 입력 방식 고르는 화면
+//
+// 화면 클래스: InputMethodScreen / 실제 코드가 있는 State 클래스: _InputMethodScreenState
+//
+// [사용자가 하는 일]
+//   - 영수증 촬영 / 사진 불러오기  → _pickReceipt(ImageSource)
+//       사진을 Gemini에 보내 읽고(GeminiReceiptReader.read()),
+//       실패하면 ML Kit로 다시 읽는다(ReceiptOcr.parse()).
+//   - 직접 입력                    → _openManual()   (빈 영수증으로 ItemsScreen)
+//   - 메뉴 검색                    → _openSearch()   (MenuSearchScreen)
+//   - 메뉴판 촬영                  → _openMenuBoard() (MenuBoardScreen)
+//   - 총액 나누기                  → _openTotalSplit() (TotalSplitScreen)
+//   - '이어서 하기' 카드           → 작성하던 영수증(DraftStore.current)을 다시 연다
+//
+// [중요한 함수]
+//   _openItems(ReceiptDraft) : 만들어진 영수증을 들고 ItemsScreen을 연다.
+//     메뉴 검색·메뉴판 화면은 Navigator.pop으로 ReceiptDraft를 돌려주고,
+//     여기서 await로 받아 _openItems()를 부른다.
+//   _confirmReplace() : 작성하던 영수증이 있으면 새로 시작할지 묻는다.
+//
+// [중요한 변수]
+//   _busy (bool) : 영수증 인식 중이면 true → 로딩 표시
+//
+// [다음 화면] ItemsScreen, MenuSearchScreen, MenuBoardScreen, TotalSplitScreen
+// ─────────────────────────────────────────────
+
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 

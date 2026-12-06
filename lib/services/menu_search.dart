@@ -1,3 +1,19 @@
+// ─────────────────────────────────────────────
+// lib/services/menu_search.dart : 메뉴 검색을 AI에게 물어보는 곳
+//
+// [MenuSearch.search(query)] (40초 제한)
+//   "스타벅스 아아 2개" 같은 문장을 Gemini에게 보내서
+//   가게 이름, 메뉴 이름, 수량, 가격, 사이즈 목록(sizes), 온도 목록(temps)을 받는다.
+//   - "아아" → 카페 아메리카노 + ICE 처럼 줄임말도 풀어서 받는다.
+//   - 가게 이름을 말하지 않았으면 store는 null (AI가 추측하지 않게 함)
+//   - 가격은 AI가 알고 있는 값이라 실제와 다를 수 있다 (화면에 'AI 예상 가격' 안내)
+//
+// [클래스]
+//   MenuCandidate    : 메뉴 후보 하나 (이름, 수량, 기본 가격, 사이즈·온도 선택지)
+//   MenuOption       : 사이즈나 온도 선택지 하나 (이름, 가격)
+//   MenuSearchResult : 검색 결과 전체 (가게 이름 + 메뉴 목록)
+// ─────────────────────────────────────────────
+
 import 'dart:convert';
 
 import 'package:firebase_ai/firebase_ai.dart';

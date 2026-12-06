@@ -1,3 +1,18 @@
+// ─────────────────────────────────────────────
+// lib/services/receipt_ocr.dart : AI가 실패했을 때 쓰는 예비용 영수증 읽기 (ML Kit)
+//
+// ML Kit는 폰 안에서 글자를 읽어서 인터넷이 없어도 되지만, 글자 조각만 줄 뿐
+// 뜻은 모른다. 그래서 영수증 표 모양을 직접 해석한다.
+//
+// [ReceiptOcr.parse(imagePath)] 순서
+//   1. _groupIntoRows() : 글자 조각을 세로 위치(y좌표)로 묶어 가로줄을 만든다.
+//      (상품명과 가격이 멀리 떨어져 있어도 같은 줄로 합쳐짐)
+//   2. _parseRows()     : '상품명' 줄 다음부터 '합계' 줄 전까지만 품목으로 본다.
+//   3. _parseItemRow()  : 한 줄 끝의 숫자들을 단가·수량·금액으로 나눈다.
+//
+// ※ build.gradle.kts에 ML Kit 한국어 모델을 넣지 않으면 앱이 꺼진다.
+// ─────────────────────────────────────────────
+
 import 'dart:ui' show Rect;
 
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';

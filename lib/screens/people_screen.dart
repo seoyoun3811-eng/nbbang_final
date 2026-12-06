@@ -1,3 +1,26 @@
+// ─────────────────────────────────────────────
+// lib/screens/people_screen.dart : 첫 화면, "누구와 정산할까요?"
+//
+// 화면 클래스: PeopleScreen / 실제 코드가 있는 State 클래스: _PeopleScreenState
+//
+// [사용자가 하는 일]
+//   - 이름을 입력해서 정산할 사람을 추가한다           → _addPerson()
+//   - 참여자 줄을 밀어서 삭제한다                     → _removePerson()
+//   - 저장된 그룹 카드를 눌러 멤버를 한 번에 고른다     → _openGroup()
+//     ('N명 선택 완료'를 눌러야만 반영되고, 창을 그냥 닫으면 아무것도 안 바뀜)
+//   - 그룹 만들기·이름 바꾸기·삭제                    → _createGroup(), _renameGroup(), _deleteGroup()
+//   - 내 이름 바꾸기                                 → _renameMe()
+//   - 'N명으로 정산하기' 버튼을 누르면 다음 화면으로    → _goNext()
+//
+// [중요한 변수]
+//   _people (List<String>) : 정산 참여자 목록.
+//     다음 화면에 복사하지 않고 같은 리스트를 넘겨서,
+//     뒤 화면에서 사람을 추가해도 돌아오면 여기에도 보인다.
+//   _groups (List<FavoriteGroup>) : 저장된 그룹 목록 (가로 스크롤로 표시)
+//
+// [다음 화면] _goNext() → InputMethodScreen(입력 방식 선택)
+// ─────────────────────────────────────────────
+
 import 'package:flutter/material.dart';
 
 import '../models/favorite_group.dart';

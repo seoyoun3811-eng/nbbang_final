@@ -1,3 +1,18 @@
+// ─────────────────────────────────────────────
+// lib/screens/total_split_screen.dart : 총액만 입력해서 똑같이 나누는 화면
+//
+// 화면 클래스: TotalSplitScreen / 실제 코드가 있는 State 클래스: _TotalSplitScreenState
+//
+// [사용자가 하는 일]
+//   - 총액(과 메모)을 입력하고 '정산하기'를 누른다     → _goResult()
+//
+// [_goResult()]
+//   총액을 SettleItem 하나(assignedAll: true = 모두)로 만들어 ResultScreen에 넘긴다.
+//   그래서 따로 계산식 없이 다른 방식과 같은 Settlement.split()으로 계산된다.
+//
+// [다음 화면] _goResult() → ResultScreen
+// ─────────────────────────────────────────────
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 

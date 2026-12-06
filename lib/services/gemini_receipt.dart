@@ -1,3 +1,25 @@
+// ─────────────────────────────────────────────
+// lib/services/gemini_receipt.dart : AI(Gemini) 요청을 보내는 곳
+//
+// 클래스: GeminiReceiptReader (static 함수만 있음, 화면이 아님)
+//
+// [askJson(parts, timeout)] 모든 AI 기능이 같이 쓰는 요청 함수
+//   - JSON으로만 답하게(responseMimeType: 'application/json'), 매번 같게(temperature: 0) 설정
+//   - modelNames 순서대로 시도:
+//       gemini-flash-lite-latest → gemini-3.8-flash → gemini-flash-latest
+//     시간 안에 답이 없거나 오류가 나면 다음 모델로 넘어간다.
+//   - 모두 실패하면 예외를 던진다.
+//
+// [read(imagePath)] 영수증 사진 → 상호명, 일시, 품목, 결제금액 (60초 제한)
+//
+// [_toItem()] AI 답을 한 번 더 확인
+//   단가 × 수량 ≠ 금액이면, 영수증에 찍힌 금액을 믿고 단가를 다시 계산한다.
+//
+// [explain(e)] 오류를 쉬운 한국어로 바꿔 준다
+//   404 → 모델 없음 / timeout → 시간 초과 / 429·quota → 무료 한도 초과
+//   403 → 권한 없음 / network → 인터넷 없음 / app check → 앱 체크 차단
+// ─────────────────────────────────────────────
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
